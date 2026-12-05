@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduBlock settings</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <div class="wrap">
+    <header>
+      <span class="logo big">E</span>
+      <div>
+        <h1>EduBlock</h1>
+        <p class="muted">Keep YouTube for learning.</p>
+      </div>
+      <span class="switch" title="EduBlock on/off"><input type="checkbox" id="enabled" aria-label="EduBlock on"><i></i></span>
+    </header>
+
+    <section class="panel">
+      <h2>Filtering</h2>
+      <p class="muted">How EduBlock decides whether a video is educational.</p>
+      <label class="choice"><input type="radio" name="filterMode" value="hybrid">
+        <span><b>Hybrid</b><span class="muted">Your channel lists, then keyword scoring plus the video’s YouTube category.</span></span></label>
+      <label class="choice"><input type="radio" name="filterMode" value="keywords">
+        <span><b>Keywords only</b><span class="muted">Your channel lists and keyword scoring. Ignores YouTube’s category.</span></span></label>
+      <label class="choice"><input type="radio" name="filterMode" value="allowlist">
+        <span><b>Allow list only</b><span class="muted">Strictest. Only channels on your allow list can play.</span></span></label>
+      <label class="choice"><input type="radio" name="filterMode" value="none">
+        <span><b>No filtering</b><span class="muted">Every video plays. Shorts blocking and hidden recommendations still follow their own switches; your block list still applies.</span></span></label>
+
+      <label class="toggle-row"><span><b>Block uncertain videos</b><span class="muted">When EduBlock can’t tell, block instead of allow.</span></span>
+        <span class="switch"><input type="checkbox" id="blockUncertain"><i></i></span></label>
+      <label class="toggle-row"><span><b>Block Shorts</b><span class="muted">Shorts pages, shelves, tabs and sidebar links.</span></span>
+        <span class="switch"><input type="checkbox" id="blockShorts"><i></i></span></label>
+      <label class="toggle-row"><span><b>Hide recommendations</b><span class="muted">Home feed, watch-page sidebar, end screens and autoplay.</span></span>
+        <span class="switch"><input type="checkbox" id="hideRecommendations"><i></i></span></label>
+
+      <div class="grid2">
+        <div class="field"><label for="allowThreshold">Allow at score ≥</label><input type="number" id="allowThreshold" step="1"></div>
+        <div class="field"><label for="blockThreshold">Block at score ≤</label><input type="number" id="blockThreshold" step="1"></div>
+      </div>
+      <p class="muted small">Learning keyword in the title +2 (in description or tags +1, max +4). Distraction keyword in the title −2 (elsewhere −1, max −5). Category: Education +3, Science &amp; Technology +2, Howto &amp; Style +1, Film, Sports and Music −2, Entertainment and Comedy −3, Gaming −4. Scores between the two thresholds are “uncertain”.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Channels</h2>
+      <p class="muted">One per line: <code>@handle</code>, a channel URL, a channel ID (<code>UC…</code>) or the exact channel name. These lists override scoring.</p>
+      <div class="grid2">
+        <div class="field"><label for="allowedChannels">Always allow</label>
+          <textarea id="allowedChannels" placeholder="@khanacademy&#10;@3blue1brown&#10;@crashcourse"></textarea></div>
+        <div class="field"><label for="blockedChannels">Always block</label>
+          <textarea id="blockedChannels" placeholder="@somechannel"></textarea></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Keywords</h2>
+      <p class="muted">One per line. Matched as whole words or phrases, case-insensitive.</p>
+      <div class="grid2">
+        <div class="field"><label for="eduKeywords">Learning keywords</label><textarea id="eduKeywords"></textarea></div>
+        <div class="field"><label for="distractionKeywords">Distraction keywords</label><textarea id="distractionKeywords"></textarea></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>YouTube Data API key <span class="muted">(optional)</span></h2>
+      <p class="muted">Hybrid mode always reads the category of the video you open. With a key, it also checks the category of search results and channel videos that keywords alone can’t decide. To get one: Google Cloud Console → enable “YouTube Data API v3” → Credentials → Create API key. Each lookup of up to 50 videos uses 1 unit of the free 10,000-unit daily quota.</p>
+      <div class="keyrow">
+        <input type="password" id="apiKey" placeholder="AIza…" autocomplete="off" spellcheck="false">
+        <button id="testKey" class="btn" type="button">Test key</button>
+      </div>
+      <p id="keyStatus" class="small muted"></p>
+    </section>
+
+    <div class="savebar">
+      <button id="save" class="btn primary" type="button">Save</button>
+      <button id="reset" class="btn ghost" type="button">Reset to defaults</button>
+      <span id="status"></span>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

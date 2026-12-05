@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <header class="bar">
+    <div class="brand"><span class="logo">E</span>EduBlock</div>
+    <span class="switch" title="Turn EduBlock on or off">
+      <input type="checkbox" id="enabled" aria-label="EduBlock on"><i></i>
+    </span>
+  </header>
+
+  <div class="stat"><b id="blockedToday">0</b> blocked today</div>
+
+  <div class="rows">
+    <label class="row">
+      <span>Filtering</span>
+      <select id="filterMode">
+        <option value="hybrid">Hybrid</option>
+        <option value="keywords">Keywords only</option>
+        <option value="allowlist">Allow list only</option>
+        <option value="none">No filtering</option>
+      </select>
+    </label>
+    <label class="row"><span>Block Shorts</span><span class="switch"><input type="checkbox" id="blockShorts"><i></i></span></label>
+    <label class="row"><span>Hide recommendations</span><span class="switch"><input type="checkbox" id="hideRecommendations"><i></i></span></label>
+    <label class="row"><span>Block uncertain videos</span><span class="switch"><input type="checkbox" id="blockUncertain"><i></i></span></label>
+  </div>
+
+  <button id="openOptions" class="btn wide">Channels, keywords &amp; API key</button>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blocked · EduBlock</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="blocked">
+  <main class="card">
+    <span class="logo big">E</span>
+    <h1 id="headline">This video is blocked</h1>
+    <p id="explain" class="muted"></p>
+
+    <div id="videoBox" class="video" hidden>
+      <div id="vTitle" class="v-title"></div>
+      <div id="vChannel" class="muted small"></div>
+    </div>
+
+    <details id="whyBox" hidden>
+      <summary>Why was it blocked?</summary>
+      <ul id="why"></ul>
+      <p id="scoreLine" class="muted small"></p>
+    </details>
+
+    <form id="search" class="search">
+      <input id="q" type="search" placeholder="Search YouTube for something to learn…" autocomplete="off" autofocus>
+      <button class="btn primary" type="submit">Search</button>
+    </form>
+
+    <div class="actions">
+      <button id="back" class="btn" type="button">Go back</button>
+      <button id="allowChannel" class="btn" type="button" hidden>Always allow this channel</button>
+      <button id="settings" class="btn ghost" type="button">Settings</button>
+    </div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="blocked.js"></script>
+</body>
+</html>

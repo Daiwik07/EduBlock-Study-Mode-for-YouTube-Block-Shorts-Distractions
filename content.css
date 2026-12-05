@@ -1,0 +1,79 @@
+/* ---------- Shorts ---------- */
+html.eb-no-shorts ytd-reel-shelf-renderer,
+html.eb-no-shorts ytd-rich-shelf-renderer[is-shorts],
+html.eb-no-shorts ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.eb-no-shorts ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+html.eb-no-shorts grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+html.eb-no-shorts ytm-shorts-lockup-view-model,
+html.eb-no-shorts ytm-shorts-lockup-view-model-v2,
+html.eb-no-shorts ytd-reel-item-renderer,
+html.eb-no-shorts ytd-video-renderer:has(a[href^="/shorts/"]),
+html.eb-no-shorts ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html.eb-no-shorts ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html.eb-no-shorts ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html.eb-no-shorts ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.eb-no-shorts ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+html.eb-no-shorts ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html.eb-no-shorts yt-tab-shape[tab-title="Shorts"] {
+  display: none !important;
+}
+
+/* ---------- Recommendations ---------- */
+html.eb-no-recs ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+html.eb-no-recs ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer,
+html.eb-no-recs ytd-watch-flexy #related,
+html.eb-no-recs ytd-watch-next-secondary-results-renderer,
+html.eb-no-recs ytd-search ytd-shelf-renderer,
+html.eb-no-recs ytd-search ytd-horizontal-card-list-renderer,
+html.eb-no-recs .ytp-endscreen-content,
+html.eb-no-recs .ytp-ce-element,
+html.eb-no-recs .ytp-autonav-endscreen-countdown-overlay,
+html.eb-no-recs .ytp-autonav-endscreen-upnext-container,
+html.eb-no-recs .ytp-fullscreen-grid,
+html.eb-no-recs .ytp-fullscreen-grid-stills-container,
+html.eb-no-recs .ytp-pause-overlay,
+html.eb-no-recs .ytp-suggested-action,
+html.eb-no-recs .ytp-videowall-still {
+  display: none !important;
+}
+
+#eb-home-msg { display: none; }
+html.eb-no-recs.eb-home #eb-home-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: fixed;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 500;
+  pointer-events: none;
+  text-align: center;
+  font: 400 15px/1.5 Roboto, Arial, sans-serif;
+  color: var(--yt-spec-text-secondary, #606060);
+}
+#eb-home-msg strong {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--yt-spec-text-primary, #0f0f0f);
+}
+
+/* ---------- Filtered tiles ---------- */
+html.eb-on [data-eb="block"] { display: none !important; }
+html.eb-on [data-eb="pending"] { opacity: 0.25 !important; pointer-events: none !important; }
+
+/* ---------- Watch page: hold playback while checking ---------- */
+html.eb-on.eb-checking #movie_player video { visibility: hidden !important; }
+html.eb-on.eb-checking #movie_player::after {
+  content: "EduBlock is checking this video…";
+  position: absolute;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f0f0f;
+  color: #fff;
+  font: 500 16px Roboto, Arial, sans-serif;
+}
